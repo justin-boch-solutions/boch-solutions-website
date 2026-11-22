@@ -9,6 +9,12 @@ import { BreadcrumbJsonLd, FaqJsonLd, ServiceJsonLd } from "@/components/seo/jso
 import { company } from "@/lib/constants";
 import { services } from "@/lib/services";
 import { getLocationBySlug, locations } from "@/lib/locations";
+import { referenzen } from "@/lib/referenzen";
+import { ReferenzScreens } from "@/components/sections/referenz-showcase";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+const huesmann = referenzen.find((r) => r.slug === "huesmann")!;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -27,6 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: { absolute: `IT und Webdesign für Handwerksbetriebe in ${location.name}` },
     description: `Microsoft 365, SEO/GEO, Google-Unternehmensprofil und Webdesign für Handwerksbetriebe in ${location.name} – betreut von Justin Boch - Solutions aus Münster.`,
     alternates: { canonical: `/standorte/${location.slug}` },
+    ...(location.kernort ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -104,6 +111,45 @@ export default async function LocationPage({ params }: PageProps) {
       >
         <ServiceGrid services={services} />
       </Section>
+
+      {location.kernort ? (
+        <Section
+          eyebrow="Referenz in der Region"
+          title={
+            location.slug === "altenberge"
+              ? `Ein Projekt direkt aus ${location.name}`
+              : `Ein Projekt, das in ${location.name} gefunden wird`
+          }
+          className="border-t border-border"
+        >
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+            <ReferenzScreens referenz={huesmann} />
+            <div>
+              <p className="text-base leading-relaxed text-muted">
+                {location.slug === "altenberge"
+                  ? `Für den SHK-Fachbetrieb ${huesmann.kunde} mit Sitz in Altenberge haben wir die komplette Website gebaut – mit eigenen Seiten für Altenberge und zehn weitere Orte im Einzugsgebiet.`
+                  : `Für den SHK-Fachbetrieb ${huesmann.kunde} aus Altenberge haben wir die komplette Website gebaut. ${location.name} hat dort eine eigene Seite, kombiniert mit allen Leistungen des Betriebs – damit Kunden aus ${location.name} ihn bei der Suche nach Heizung, Sanitär oder Wärmepumpe finden.`}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={`${huesmann.url}/region/${location.slug}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accent to-accent-secondary px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+                >
+                  Seite für {location.name} ansehen <ArrowUpRight className="size-4" />
+                </a>
+                <Link
+                  href={`/referenzen#${huesmann.slug}`}
+                  className="inline-flex items-center rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-foreground hover:border-accent-secondary/60"
+                >
+                  Zum ganzen Projekt
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Section>
+      ) : null}
 
       <Section eyebrow="FAQ" title={`Fragen zu ${location.name}`}>
         <div className="mx-auto max-w-3xl">

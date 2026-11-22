@@ -38,7 +38,9 @@ export default function StandortePage() {
                 </div>
                 <h3 className="font-display text-lg font-semibold text-foreground">{location.name}</h3>
                 <p className="mt-1 text-xs text-muted">
-                  rund {location.distanceKm} km {location.direction} von Münster
+                  {location.isHeadquarters
+                    ? "Unser Sitz"
+                    : `rund ${location.distanceKm} km ${location.direction} von Münster`}
                 </p>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{location.blurb}</p>
               </Card>

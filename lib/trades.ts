@@ -11,6 +11,8 @@ export interface Trade {
   /** Service-Slugs aus lib/services.ts, die für dieses Gewerk am relevantesten sind. */
   highlightedSlugs: string[];
   faq: { question: string; answer: string }[];
+  /** Slug aus lib/referenzen.ts, falls es ein echtes Projekt aus diesem Gewerk gibt. */
+  referenzSlug?: string;
 }
 
 export const trades: Trade[] = [
@@ -25,6 +27,7 @@ export const trades: Trade[] = [
       "Angebote und Aufmaße vor Ort werden häufig auf Zetteln erfasst und erst abends ins System übertragen.",
     ],
     highlightedSlugs: ["teams-telefonie", "prozessautomatisierung", "google-unternehmensprofil"],
+    referenzSlug: "huesmann",
     faq: [
       {
         question: "Lässt sich der Notdienst-Anruf auch auf das Handy des Monteurs weiterleiten?",

@@ -9,6 +9,8 @@ import { BreadcrumbJsonLd, FaqJsonLd, ServiceJsonLd } from "@/components/seo/jso
 import { company } from "@/lib/constants";
 import { getServiceBySlug, type Service } from "@/lib/services";
 import { getTradeBySlug, trades } from "@/lib/trades";
+import { referenzen } from "@/lib/referenzen";
+import { ReferenzDetail } from "@/components/sections/referenz-showcase";
 import { HeroPhoto } from "@/components/ui/hero-photo";
 
 const tradePhotos: Record<string, { src: string; alt: string }> = {
@@ -45,6 +47,7 @@ export default async function TradePage({ params }: PageProps) {
   if (!trade) notFound();
 
   const url = `${company.url}/handwerk/${trade.slug}`;
+  const referenz = trade.referenzSlug ? referenzen.find((r) => r.slug === trade.referenzSlug) : undefined;
   const highlightedServices = trade.highlightedSlugs
     .map((s) => getServiceBySlug(s))
     .filter((s): s is Service => Boolean(s));
@@ -102,6 +105,12 @@ export default async function TradePage({ params }: PageProps) {
       >
         <ServiceGrid services={highlightedServices} />
       </Section>
+
+      {referenz ? (
+        <Section eyebrow="Referenz aus Ihrem Gewerk" title={`Ein echtes Projekt für ${trade.name}`} className="border-t border-border">
+          <ReferenzDetail referenz={referenz} />
+        </Section>
+      ) : null}
 
       <Section eyebrow="FAQ" title={`Fragen von ${trade.dative}`}>
         <div className="mx-auto max-w-3xl">

@@ -11,11 +11,19 @@ export interface Location {
   schwerpunkt: string;
   /** Eigener Standort – die Ortsseite formuliert dann anders. */
   isHeadquarters?: boolean;
+  /**
+   * Kernorte mit echtem Projektbezug (dort arbeitet ein Referenzkunde). Nur sie
+   * werden indexiert und stehen in der Sitemap. Die übrigen Ortsseiten sind
+   * bislang fast reine Vorlagen und bleiben mit noindex erreichbar, bis sie
+   * eigenen Inhalt bekommen – sonst ziehen sie die Bewertung der Domain runter.
+   */
+  kernort?: boolean;
 }
 
 export const locations: Location[] = [
   {
     slug: "muenster",
+    kernort: true,
     name: "Münster",
     distanceKm: 0,
     direction: "",
@@ -35,6 +43,7 @@ export const locations: Location[] = [
   },
   {
     slug: "greven",
+    kernort: true,
     name: "Greven",
     distanceKm: 20,
     direction: "nördlich",
@@ -53,6 +62,7 @@ export const locations: Location[] = [
   },
   {
     slug: "havixbeck",
+    kernort: true,
     name: "Havixbeck",
     distanceKm: 15,
     direction: "westlich",
@@ -89,6 +99,7 @@ export const locations: Location[] = [
   },
   {
     slug: "emsdetten",
+    kernort: true,
     name: "Emsdetten",
     distanceKm: 30,
     direction: "nördlich",
@@ -98,6 +109,7 @@ export const locations: Location[] = [
   },
   {
     slug: "steinfurt",
+    kernort: true,
     name: "Steinfurt",
     distanceKm: 30,
     direction: "nordwestlich",
@@ -134,6 +146,7 @@ export const locations: Location[] = [
   },
   {
     slug: "altenberge",
+    kernort: true,
     name: "Altenberge",
     distanceKm: 15,
     direction: "nordwestlich",
@@ -142,6 +155,9 @@ export const locations: Location[] = [
     schwerpunkt: "Ausbau, Elektro und Haustechnik",
   },
 ];
+
+/** Orte, die indexiert werden und in Sitemap und llms.txt stehen. */
+export const kernorte = locations.filter((location) => location.kernort);
 
 export function getLocationBySlug(slug: string): Location | undefined {
   return locations.find((location) => location.slug === slug);

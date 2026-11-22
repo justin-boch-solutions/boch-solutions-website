@@ -1,7 +1,7 @@
 import { company } from "@/lib/constants";
 import { services } from "@/lib/services";
 import { articles } from "@/lib/articles";
-import { locations } from "@/lib/locations";
+import { kernorte } from "@/lib/locations";
 import { trades } from "@/lib/trades";
 
 /**
@@ -54,7 +54,7 @@ function buildLlmsTxt(): string {
   lines.push("");
 
   lines.push("## Standorte im Münsterland");
-  for (const location of locations) {
+  for (const location of kernorte) {
     lines.push(`- [${location.name}](${company.url}/standorte/${location.slug}): ${location.blurb}`);
   }
   lines.push("");

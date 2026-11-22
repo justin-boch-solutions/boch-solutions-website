@@ -393,6 +393,11 @@ export default function StudiePage() {
                 Rohdaten und Einzelergebnisse stellen wir Redaktionen auf Anfrage in anonymisierter Form
                 zur Verfügung.
               </p>
+              <p className="mt-3 text-sm">
+                <a href="/presse" className="font-semibold text-foreground underline hover:text-accent">
+                  Pressemitteilung, Zitate und Downloads im Pressebereich
+                </a>
+              </p>
             </Card>
           </div>
         </Container>

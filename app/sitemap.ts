@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { company } from "@/lib/constants";
 import { services } from "@/lib/services";
 import { articles } from "@/lib/articles";
-import { locations } from "@/lib/locations";
+import { kernorte } from "@/lib/locations";
 import { trades } from "@/lib/trades";
 import { studie } from "@/lib/studie";
 
@@ -16,6 +16,7 @@ const staticRoutes = [
   "/kontakt",
   "/magazin",
   "/news",
+  "/presse",
   "/email-check",
   "/it-check",
   "/website-check",
@@ -58,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const locationEntries: MetadataRoute.Sitemap = locations.map((location) => ({
+  const locationEntries: MetadataRoute.Sitemap = kernorte.map((location) => ({
     url: `${company.url}/standorte/${location.slug}`,
     changeFrequency: "monthly",
     priority: 0.6,
