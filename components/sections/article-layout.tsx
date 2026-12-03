@@ -62,7 +62,7 @@ export function ArticleLayout({ article, children }: { article: Article; childre
             </span>
           </div>
 
-          <ReadingProgressRail className="space-y-5 text-base leading-relaxed text-muted [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h2:first-child]:mt-0 [&_li]:leading-relaxed [&_p]:text-base [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+          <ReadingProgressRail className="space-y-5 text-base leading-relaxed text-muted [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h2:first-child]:mt-0 [&_li]:leading-relaxed [&_p]:text-base [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:p-4 [&_pre]:text-sm [&_code]:font-mono [&_code]:text-foreground">
             {children}
           </ReadingProgressRail>
         </div>

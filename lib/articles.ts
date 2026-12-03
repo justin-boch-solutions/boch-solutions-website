@@ -31,6 +31,99 @@ export const articleCategoryMeta: Record<ArticleCategory, { label: string; icon:
 
 export const articles: Article[] = [
   {
+    slug: "dmarc-einrichten-anleitung",
+    title: "DMARC einrichten: Schritt für Schritt zur Firmen-E-Mail, die sich nicht fälschen lässt",
+    seoTitle: "DMARC einrichten: Anleitung für kleine Betriebe",
+    metaDescription:
+      "SPF, DKIM und DMARC in der richtigen Reihenfolge einrichten – mit Beispiel-Einträgen für Microsoft 365 und dem Weg von p=none bis p=reject.",
+    excerpt:
+      "Über die Hälfte der Firmen-Domains in NRW lässt sich als Absender fälschen. Die Lösung sind drei DNS-Einträge – wenn man sie in der richtigen Reihenfolge setzt und DMARC am Ende auch scharf stellt. Die Anleitung mit Beispielen für Microsoft 365.",
+    category: "microsoft-it",
+    publishedAt: "2026-12-03",
+    readingMinutes: 8,
+    icon: "Mail",
+    relatedSlugs: ["firmen-email-adresse-einrichten", "domain-rechnung-betrug-erkennen", "it-sicherheit-handwerksbetriebe-fehler"],
+    faq: [
+      {
+        question: "Wie lange dauert es, DMARC richtig einzurichten?",
+        answer:
+          "Die Einträge selbst sind in einer Stunde gesetzt. Bis DMARC auf der strengsten Stufe steht, vergehen aber üblicherweise zwei bis sechs Wochen, weil zuerst über Berichte geprüft wird, welche Dienste legitim in Ihrem Namen Mails verschicken – etwa Lohnbüro, Handwerkersoftware oder Scanner.",
+      },
+      {
+        question: "Reicht DMARC mit p=none?",
+        answer:
+          "Nein. p=none ist nur der Beobachtungsmodus: Sie bekommen Berichte, aber gefälschte Mails in Ihrem Namen werden weiterhin zugestellt. Schutz besteht erst mit p=quarantine oder p=reject.",
+      },
+      {
+        question: "Muss ich für DKIM in Microsoft 365 extra bezahlen?",
+        answer:
+          "Nein. DKIM ist in jedem Microsoft-365-Tarif mit Exchange Online enthalten. Es müssen nur zwei DNS-Einträge bei Ihrem Domain-Anbieter gesetzt und die Signierung im Microsoft Defender-Portal eingeschaltet werden.",
+      },
+    ],
+  },
+  {
+    slug: "it-checkliste-jahreswechsel-handwerk",
+    title: "IT-Checkliste zum Jahreswechsel: Zehn Punkte, die Handwerksbetriebe zwischen den Jahren erledigen sollten",
+    seoTitle: "IT-Checkliste zum Jahreswechsel für Betriebe",
+    metaDescription:
+      "Datensicherung testen, alte Konten löschen, Lizenzen prüfen, E-Rechnung vorbereiten: zehn IT-Aufgaben für die ruhigen Tage zwischen den Jahren.",
+    excerpt:
+      "Zwischen Weihnachten und Neujahr steht die Baustelle still – die beste Zeit für die IT-Aufgaben, die das ganze Jahr liegen bleiben. Zehn Punkte, die meisten in unter einer Stunde erledigt, und was 2027 neu auf Betriebe zukommt.",
+    category: "microsoft-it",
+    publishedAt: "2026-12-03",
+    readingMinutes: 7,
+    icon: "ShieldCheck",
+    relatedSlugs: ["e-rechnungspflicht-handwerksbetriebe", "it-sicherheit-handwerksbetriebe-fehler", "dmarc-einrichten-anleitung"],
+    faq: [
+      {
+        question: "Was ist die wichtigste IT-Aufgabe zum Jahresende?",
+        answer:
+          "Eine Datensicherung tatsächlich zurückzuspielen. Viele Betriebe haben eine Sicherung eingerichtet, aber nie geprüft, ob sich daraus Dateien wiederherstellen lassen. Erst der Test zeigt, ob sie im Ernstfall hilft.",
+      },
+      {
+        question: "Was ändert sich 2027 bei der E-Rechnung?",
+        answer:
+          "Ab dem 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 Euro Vorjahresumsatz Rechnungen an andere Unternehmen als E-Rechnung ausstellen. Ab 2028 gilt die Pflicht für alle. Empfangen können müssen E-Rechnungen schon seit 2025 alle Betriebe.",
+      },
+      {
+        question: "Was passiert mit den Konten ausgeschiedener Mitarbeiter?",
+        answer:
+          "Sie sollten gesperrt, die Daten übergeben und die Lizenz freigegeben werden. Offene Konten ehemaliger Mitarbeiter sind ein Sicherheitsrisiko und kosten in Microsoft 365 jeden Monat Lizenzgebühren.",
+      },
+    ],
+  },
+  {
+    slug: "teams-telefonie-handwerk",
+    title: "Microsoft Teams als Telefonanlage: Wie das im Handwerksbetrieb funktioniert und für wen es sich lohnt",
+    seoTitle: "Teams als Telefonanlage im Handwerksbetrieb",
+    metaDescription:
+      "Festnetznummer auf Handy, PC und Tischtelefon: Wie Teams-Telefonie funktioniert, welche Lizenzen nötig sind und wann sie sich für Handwerksbetriebe lohnt.",
+    excerpt:
+      "Die Büronummer klingelt auch auf der Baustelle, Anrufe landen in einer Gruppe statt bei einer Person, und die alte Telefonanlage im Keller fällt weg. So funktioniert Microsoft Teams als Telefonanlage – und wo die Grenzen liegen.",
+    category: "microsoft-it",
+    publishedAt: "2026-12-03",
+    readingMinutes: 7,
+    icon: "Phone",
+    relatedSlugs: ["microsoft-365-statt-einzelloesungen", "digitalisierung-handwerk-zeit-sparen", "handwerksbetrieb-modernisieren"],
+    faq: [
+      {
+        question: "Kann ich meine bisherige Festnetznummer in Teams behalten?",
+        answer:
+          "Ja. Die Rufnummer wird vom bisherigen Anbieter zu Microsoft oder einem Teams-Partneranbieter portiert. Kunden erreichen den Betrieb weiter unter derselben Nummer; die Umstellung erfolgt zu einem festen Stichtag.",
+      },
+      {
+        question: "Welche Lizenz braucht man für Teams-Telefonie?",
+        answer:
+          "Zusätzlich zum Microsoft-365-Tarif braucht jeder telefonierende Mitarbeiter eine Teams-Phone-Lizenz sowie einen Anschluss ans Telefonnetz – entweder einen Anrufplan von Microsoft oder einen Tarif eines Telefonanbieters über Operator Connect.",
+      },
+      {
+        question: "Was passiert bei Teams-Telefonie, wenn das Internet ausfällt?",
+        answer:
+          "Ohne Internet im Büro funktionieren PC und Tischtelefon nicht. Die Teams-App auf dem Smartphone telefoniert aber über Mobilfunk weiter, und für längere Ausfälle lässt sich eine Weiterleitung auf eine Handynummer als Rückfallebene einrichten.",
+      },
+    ],
+  },
+  {
     slug: "microsoft-365-stoerung-november-2026",
     title: "Microsoft-365-Störung im November 2026: Was passiert ist und was Betriebe daraus lernen",
     seoTitle: "Microsoft-365-Störung November 2026: Rückblick",
